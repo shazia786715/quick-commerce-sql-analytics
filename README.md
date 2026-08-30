@@ -110,4 +110,4 @@ SOURCE 01_order_funnel_sla.sql;
 ## 👤 Author
 
 **Shazia Noori** — Data Analyst
-📧 shaziawork28@gmail.com · 🔗 [LinkedIn]https://www.linkedin.com/in/shazia-noori-7a6abb3a4/
+📧 shaziawork28@gmail.com · 🔗 [LinkedIn](https://www.linkedin.com/in/shazia-noori-7a6abb3a4/)
