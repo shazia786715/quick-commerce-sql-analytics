@@ -2,7 +2,7 @@
 -- MODULE 4 · RIDER UTILISATION
 -- Business question(s):
 --   1. Orders per rider — who's productive, who isn't?
---   2. Active vs idle time — gaps-and-islands sessionisation
+--   2. Active vs idle time — idle-gap analysis via LAG
 --   3. Utilisation by shift and by dark store
 --   4. Demand vs supply by hour
 -- Tables: fact_order_event, fact_orders, dim_rider
@@ -10,18 +10,19 @@
 
 -- Q1: Top 10 busiest riders by order count
 SELECT 
+    r.rider_id,
     r.rider_name,
     COUNT(*) AS total_orders
 FROM fact_orders o
 JOIN dim_rider r ON r.rider_id = o.rider_id
-GROUP BY r.rider_name
+GROUP BY r.rider_id, r.rider_name
 ORDER BY total_orders DESC
 LIMIT 10;
 -- ANSWER: Sunil Nair is the busiest rider with 772 orders, followed by Ravi Khan 
 -- (643) and Imran Sharma (588). Top 10 riders range from 401-772 orders, 
 -- showing meaningful variation in workload distribution.
 
--- Q2: Gaps-and-islands — average idle gap between consecutive orders per rider
+-- Q2: Idle-gap analysis — average gap between a rider's consecutive orders (via LAG)
 WITH order_gaps AS (
     SELECT 
         rider_id,
@@ -60,10 +61,10 @@ WHERE rider_id IS NOT NULL
 GROUP BY shift
 ORDER BY orders DESC;
 -- ANSWER: Morning is by far the busiest shift — 13,760 orders at 62.5 orders 
--- per rider, more than 5x the Evening/Night shift (11.5 per rider). Despite 
--- the same 220 riders being active in every shift, demand is heavily skewed 
--- toward mornings, suggesting evening/night staffing could be reduced or 
--- reallocated to morning hours.
+-- per rider, more than 5x the Evening/Night shift (11.5 per rider). With 
+-- riders active across all shifts, demand is heavily skewed toward mornings, 
+-- suggesting evening/night staffing could be reduced or reallocated to 
+-- morning hours.
 
 -- Q4: Demand vs supply by hour — which hours are riders most overloaded?
 SELECT 
@@ -80,5 +81,3 @@ LIMIT 5;
 -- by 12 PM (10.5) and 8 AM (10.1). These morning/midday hours consistently show 
 -- the highest orders-per-rider ratio, confirming the shift-level finding — 
 -- staffing should be increased specifically around the 8-9 AM and 12 PM windows.
-
-
