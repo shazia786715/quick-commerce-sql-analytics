@@ -38,7 +38,7 @@ The project runs on a **purpose-built synthetic dataset** designed to exercise a
 | [`01_order_funnel_sla.sql`](01_order_funnel_sla.sql) | Order Funnel & Delivery SLA | Self-joins, `TIMESTAMPDIFF`, `CASE WHEN`, window functions |
 | [`02_cohort_retention.sql`](02_cohort_retention.sql) | Cohort Retention & Repeat Purchase | Window functions, cohort-month pivoting, `TIMESTAMPDIFF` |
 | [`03_sku_profitability_pareto.sql`](03_sku_profitability_pareto.sql) | SKU Profitability & Pareto (ABC) | `NTILE`, `HAVING`, cumulative aggregates |
-| [`04_rider_utilisation.sql`](04_rider_utilisation.sql) | Rider Utilisation | Gaps-and-islands, `LAG`, `PARTITION BY`, hour bucketing |
+| [`04_rider_utilisation.sql`](04_rider_utilisation.sql) | Rider Utilisation | `LAG`, `PARTITION BY`, idle-gap analysis, hour bucketing |
 | [`05_growth_cac_ltv_referrals.sql`](05_growth_cac_ltv_referrals.sql) | CAC, LTV & Referral Chains | Recursive CTE, multi-table joins, `NULLIF` safe division |
 
 Every query follows the same self-documenting format:
@@ -88,7 +88,7 @@ SELECT ...
 ## 🛠️ Tech stack & techniques
 
 - **Database:** MySQL 8.0
-- **Techniques:** self-joins, recursive CTEs, window functions (`NTILE`, `LAG`, `PARTITION BY`), `CASE WHEN` bucketing, gaps-and-islands sessionization, multi-table joins, and safe division with `NULLIF`.
+- **Techniques:** self-joins, recursive CTEs, window functions (`NTILE`, `LAG`, `PARTITION BY`), `CASE WHEN` bucketing, idle-gap analysis, multi-table joins, and safe division with `NULLIF`.
 
 ---
 
