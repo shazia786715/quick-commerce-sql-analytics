@@ -18,7 +18,7 @@ JOIN fact_order_event d
     ON p.order_id = d.order_id
     AND p.event_type = 'Placed'
     AND d.event_type = 'Delivered';
--- ANSWER: Average delivery = 11.1 min (matches target). 
+-- ANSWER: Average delivery = 11.1 min. 
 -- Fastest = 4 min, slowest = 41 min — the 41-min case is a clear SLA breach.
 
 -- Q3: What % of delivered orders breach the 15-minute SLA?
