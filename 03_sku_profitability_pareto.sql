@@ -36,7 +36,7 @@ JOIN fact_orders o ON o.order_id = i.order_id AND o.order_status = 'Delivered'
 GROUP BY i.sku_id, s.product_name
 HAVING profit < 0
 ORDER BY profit ASC;
--- ANSWER: Exactly 15 SKUs are loss-making — Clear delisted candidates.
+-- ANSWER: Exactly 15 SKUs are loss-making — clear delisting candidates.
 -- Worst offender: Farm Apple 1kg (-₹2.17L loss), followed by Vim Dishwash 500ml 
 -- (-₹0.82L) and Amul Bread (-₹0.39L). These 15 SKUs are clear delisting candidates 
 -- unless pricing/cost structure is fixed.
